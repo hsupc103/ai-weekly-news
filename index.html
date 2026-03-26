@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="本週 AI 新知 - 2026年3月第四週，最新人工智慧科技動態彙整">
+<title>🤖 本週 AI 新知 | 2026.03 第四週</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#060a14;--surface:#0d1424;--card:#111827;--border:#1e2d4a;
+--accent:#6366f1;--accent2:#8b5cf6;--accent3:#06b6d4;
+--green:#10b981;--yellow:#f59e0b;--red:#ef4444;
+--text:#e2e8f0;--muted:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC','Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+
+.hero{position:relative;padding:80px 24px 60px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(99,102,241,.35) 0%,transparent 70%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;animation:float 8s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:#6366f1;top:-150px;left:-100px;animation-delay:0s}
+.orb2{width:300px;height:300px;background:#8b5cf6;top:-100px;right:-80px;animation-delay:3s}
+.orb3{width:200px;height:200px;background:#06b6d4;bottom:0;left:40%;animation-delay:6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);border-radius:999px;padding:6px 18px;font-size:.8rem;color:#a5b4fc;letter-spacing:.05em;margin-bottom:20px}
+.badge-dot{width:8px;height:8px;background:#6366f1;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.hero h1{font-size:clamp(2rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,#fff 30%,#a5b4fc 70%,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--muted);font-size:1.05rem;margin-bottom:40px}
+.stats-row{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+
+.tabs-wrap{padding:0 24px;display:flex;justify-content:center;margin-bottom:40px}
+.tabs{display:flex;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;flex-wrap:wrap;justify-content:center}
+.tab{padding:10px 20px;border-radius:8px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-size:.9rem;font-family:inherit;font-weight:500;transition:all .25s}
+.tab.active,.tab:hover{background:var(--accent);color:#fff}
+.tab.active{box-shadow:0 0 20px rgba(99,102,241,.5)}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+.section{display:none;animation:fadeIn .4s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-size:1.5rem;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.section-title span{font-size:1.6rem}
+
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 40px rgba(99,102,241,.2)}
+.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+.card-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;margin-bottom:10px}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;line-height:1.4}
+.card p{font-size:.87rem;color:#94a3b8;line-height:1.7}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.card-source{font-size:.75rem;color:var(--muted)}
+.impact{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.impact.high{background:rgba(239,68,68,.15);color:#fca5a5}
+.impact.mid{background:rgba(245,158,11,.15);color:#fcd34d}
+.impact.low{background:rgba(16,185,129,.15);color:#6ee7b7}
+
+.tag-model{background:rgba(99,102,241,.2);color:#a5b4fc}
+.tag-hw{background:rgba(6,182,212,.2);color:#67e8f9}
+.tag-policy{background:rgba(245,158,11,.2);color:#fcd34d}
+.tag-tw{background:rgba(139,92,246,.2);color:#c4b5fd}
+.tag-chip{background:rgba(239,68,68,.2);color:#fca5a5}
+
+.ib-purple{background:rgba(99,102,241,.2)}
+.ib-cyan{background:rgba(6,182,212,.2)}
+.ib-green{background:rgba(16,185,129,.2)}
+.ib-yellow{background:rgba(245,158,11,.2)}
+.ib-red{background:rgba(239,68,68,.2)}
+
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-dot{position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.tl-date{font-size:.75rem;color:var(--accent);font-weight:600;margin-bottom:4px;letter-spacing:.05em}
+.tl-title{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.tl-desc{font-size:.83rem;color:#94a3b8;line-height:1.65}
+
+.meter-wrap{margin-bottom:20px}
+.meter-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.85rem}
+.meter-bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+
+.highlight{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(6,182,212,.08));border:1px solid rgba(99,102,241,.25);border-radius:16px;padding:24px;margin-bottom:24px}
+.highlight h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.highlight p{font-size:.88rem;color:#94a3b8;line-height:1.7}
+
+footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+footer a{color:var(--accent);text-decoration:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+@media(max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}.stats-row{gap:20px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="badge"><div class="badge-dot"></div>LIVE · 2026年3月第四週</div>
+  <h1>🤖 本週 AI 新知</h1>
+  <p class="hero-sub">彙整全球最新人工智慧重大突破與產業動態</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">重大新聞</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">科技巨頭</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">政策動態</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">未來可能性</div></div>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('all',this)">🔥 全部新聞</button>
+    <button class="tab" onclick="switchTab('model',this)">🧠 模型發布</button>
+    <button class="tab" onclick="switchTab('hw',this)">💾 硬體基礎</button>
+    <button class="tab" onclick="switchTab('policy',this)">📜 政策法規</button>
+    <button class="tab" onclick="switchTab('tw',this)">🇹🇼 台灣動態</button>
+    <button class="tab" onclick="switchTab('timeline',this)">📅 時間軸</button>
+  </div>
+</div>
+
+<div class="container">
+<div id="tab-all" class="section active">
+  <div class="highlight">
+    <h3>🌟 本週最大亮點</h3>
+    <p>2026 年正式宣告進入「<strong>智能體 AI 元年</strong>」！從 OpenAI GPT-5.4 的百萬 Token 視窗、Anthropic Claude 4.5 登頂 App Store，到 Google TurboQuant 壓縮技術引發記憶體市場震盪，以及美國《AI 問責法》正式通過——AI 浪潮正以前所未有的速度席捲全球每個角落。</p>
+  </div>
+  <div class="section-title"><span>📰</span> 本週精選新聞</div>
+  <div class="grid grid-2" id="all-cards"></div>
+</div>
+
+<div id="tab-model" class="section">
+  <div class="section-title"><span>🧠</span> 模型發布與技術突破</div>
+  <div class="grid grid-2" id="model-cards"></div>
+  <br>
+  <div class="section-title"><span>📊</span> 模型能力成長趨勢</div>
+  <div class="card">
+    <div class="meter-wrap"><div class="meter-label"><span>GPT-5.4 推理能力</span><span>95%</span></div><div class="meter-bar"><div class="meter-fill" data-val="95"></div></div></div>
+    <div class="meter-wrap"><div class="meter-label"><span>Claude 4.5 速度提升</span><span>2x faster</span></div><div class="meter-bar"><div class="meter-fill" data-val="88"></div></div></div>
+    <div class="meter-wrap"><div class="meter-label"><span>TurboQuant 記憶體降低</span><span>-83%</span></div><div class="meter-bar"><div class="meter-fill" data-val="83"></div></div></div>
+    <div class="meter-wrap"><div class="meter-label"><span>Agent AI 企業採用率預測</span><span>40% by EOY</span></div><div class="meter-bar"><div class="meter-fill" data-val="40"></div></div></div>
+  </div>
+</div>
+
+<div id="tab-hw" class="section">
+  <div class="section-title"><span>💾</span> 硬體與基礎設施</div>
+  <div class="grid grid-2" id="hw-cards"></div>
+</div>
+
+<div id="tab-policy" class="section">
+  <div class="section-title"><span>📜</span> 政策法規與治理</div>
+  <div class="grid grid-2" id="policy-cards"></div>
+</div>
+
+<div id="tab-tw" class="section">
+  <div class="section-title"><span>🇹🇼</span> 台灣相關動態</div>
+  <div class="grid grid-3" id="tw-cards"></div>
+</div>
+
+<div id="tab-timeline" class="section">
+  <div class="section-title"><span>📅</span> 本週事件時間軸</div>
+  <div class="card">
+    <div class="timeline" id="timeline-list"></div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p>✨ 由 <a href="https://github.com/hsupc103">hsupc103</a> 整理 · 資料來源：多家科技媒體 · 2026.03.27 更新</p>
+  <p style="margin-top:8px">本頁內容僅供參考，請以各原始來源為準</p>
+</footer>
+
+<script>
+const news=[
+  {cat:'model',icon:'🚀',ib:'ib-purple',tag:'模型發布',tc:'tag-model',title:'OpenAI 發布 GPT-5.4 — 百萬 Token 視窗登場',desc:'GPT-5.4 及 Pro 版本搭載 100 萬 Token 超長上下文，強化推理、程式碼能力，並整合原生電腦操控功能。GPT-5.3 Instant 同步成為 ChatGPT 預設模型。',src:'OpenAI · 2026.03 初',imp:'high'},
+  {cat:'model',icon:'🤖',ib:'ib-purple',tag:'模型發布',tc:'tag-model',title:'Anthropic Claude 4.5 Sonnet — 速度翻倍、費用不變',desc:'新版 Claude 推論速度較前代提升 2 倍，API 費用維持不變，性價比大幅提升。本月一度超越 ChatGPT 登上美國 App Store 免費應用排行榜首位。',src:'Anthropic · 2026.03',imp:'high'},
+  {cat:'model',icon:'☁️',ib:'ib-cyan',tag:'技術突破',tc:'tag-model',title:'Google TurboQuant — LLM 記憶體需求銳減 83%',desc:'Google 推出全新壓縮演算法 TurboQuant，可使 LLM 記憶體佔用降低最高 6 倍、速度提升 8 倍，引發 AI 記憶體供應鏈市場震盪。',src:'Google · 2026.03.26',imp:'high'},
+  {cat:'model',icon:'🎮',ib:'ib-green',tag:'開源模型',tc:'tag-model',title:'NVIDIA Nemotron 3 Super — 專為多智能體設計',desc:'NVIDIA 發布 Nemotron 3 Super 開放原始碼模型，針對多智能體 AI 系統優化，同時推出 DLSS 5 圖形升級技術，被稱為圖形學的「GPT 時刻」。',src:'NVIDIA GTC · 2026.03',imp:'mid'},
+  {cat:'hw',icon:'💡',ib:'ib-cyan',tag:'AI 晶片',tc:'tag-hw',title:'Arm 發布 AGI CPU — 瞄準資料中心數十億商機',desc:'Arm 推出全新 AI 資料中心處理器「AGI CPU」，採台積電 3 奈米製程，Meta 為主要合作夥伴，標誌著 Arm 從 IP 授權模式正式轉向自製晶片。',src:'Arm · 2026.03.25',imp:'high'},
+  {cat:'hw',icon:'⚡',ib:'ib-yellow',tag:'基礎設施',tc:'tag-hw',title:'AI 基礎設施投資狂飆 — 2026 年預估達 1.37 兆美元',desc:'NVIDIA Vera Rubin 平台（H300 GPU）瞄準兆參數模型、AMD Ryzen AI 400 帶動消費級 AI 筆電，三星計畫將 Gemini AI 整合進 8 億台裝置。',src:'Business Insider · 2026.03',imp:'high'},
+  {cat:'hw',icon:'🏭',ib:'ib-red',tag:'半導體',tc:'tag-chip',title:'馬斯克計畫建 Terafab — 年產 1 太瓦 AI 晶片',desc:'特斯拉執行長馬斯克宣稱將在德州奧斯汀建立半導體工廠 Terafab，目標年產能達全球現有供應的 50 倍，旨在突破台積電產能瓶頸。',src:'Nikkei Asia · 2026.03',imp:'mid'},
+  {cat:'policy',icon:'🏛️',ib:'ib-yellow',tag:'美國政策',tc:'tag-policy',title:'白宮發布 AI 國家政策框架 — 聯邦統一立法',desc:'美國白宮於 3 月 20 日正式發布《人工智慧國家政策框架》，建立聯邦統一的安全與安全護欄法規，為企業與政府使用 AI 確立明確規範。',src:'JDSupra · 2026.03.20',imp:'high'},
+  {cat:'policy',icon:'⚖️',ib:'ib-yellow',tag:'立法動態',tc:'tag-policy',title:'美國《AI 問責法》通過 — 強制偏見稽核',desc:'《美國 AI 問責法》正式通過，要求企業在招聘、醫療等敏感領域明確說明 AI 使用情況，並需進行偏見稽核，推動 AI 透明化。',src:'Enterprise Times · 2026.03',imp:'high'},
+  {cat:'policy',icon:'🌏',ib:'ib-green',tag:'日本政策',tc:'tag-policy',title:'日本政府驗證 7 款國產 LLM — 18 萬公務員參與',desc:'日本數位廳宣布在政府 AI 使用環境中試用 7 款日本國產大型語言模型，將對 18 萬名政府職員進行大規模驗證，加速「AI 自國生產與運用」。',src:'Digital Agency JP · 2026.03',imp:'mid'},
+  {cat:'tw',icon:'🔴',ib:'ib-red',tag:'台灣產業',tc:'tag-tw',title:'台積電產能緊繃 — 博通示警 AI 晶片供應',desc:'台積電先進製程產能因 AI 晶片需求激增面臨瓶頸，博通 3 月 24 日證實可能衝擊 2026 年供應，影響 Nvidia、Apple 等廠商交貨期。',src:'More News TW · 2026.03.24',imp:'high'},
+  {cat:'tw',icon:'🏢',ib:'ib-cyan',tag:'台灣企業',tc:'tag-tw',title:'和碩 NVIDIA GTC 展示 AI 基礎架構平台',desc:'和碩於 NVIDIA GTC 大會發表新一代 AI 基礎架構平台，主打機櫃級整合與液冷散熱設計，鎖定超大規模與企業級 AI 部署，切入 AI 工廠市場。',src:'自由時報 · 2026.03.26',imp:'mid'},
+  {cat:'tw',icon:'🌟',ib:'ib-purple',tag:'台灣產業',tc:'tag-tw',title:'西門子：AI 引領台灣「黃金 10 年」',desc:'台灣西門子總裁表示，AI 並非泡沫，將引領台灣製造、能源、軌道運輸及城市基礎建設邁向「黃金十年」，呼籲加速 AI 應用落地。',src:'中央社 · 2026.03.25',imp:'mid'}
+];
+
+const timeline=[
+  {date:'3月20日',title:'白宮發布 AI 國家政策框架',desc:'美國確立聯邦統一 AI 安全法規。'},
+  {date:'3月初',title:'OpenAI 發布 GPT-5.4 & GPT-5.3 Instant',desc:'百萬 Token 視窗，GPT-5.3 Instant 成 ChatGPT 預設模型。'},
+  {date:'3月中',title:'Claude 4.5 Sonnet 登頂 App Store',desc:'推論速度翻倍，一度超越 ChatGPT 排名第一。'},
+  {date:'3月24日',title:'博通示警：台積電產能衝擊 AI 晶片供應',desc:'Nvidia、Apple 等廠商可能受影響。'},
+  {date:'3月25日',title:'Arm 正式發布 AGI CPU',desc:'瞄準 AI 資料中心，Meta 為主要客戶，台積電 3nm 代工。'},
+  {date:'3月25日',title:'西門子：AI 引領台灣「黃金 10 年」',desc:'呼籲台灣加速各領域 AI 應用落地。'},
+  {date:'3月26日',title:'Google TurboQuant 壓縮技術曝光',desc:'LLM 記憶體降低 83%，引發美光科技股價下跌。'},
+  {date:'3月26日',title:'和碩 GTC 展示液冷 AI 基礎架構平台',desc:'切入 AI 工廠與資料中心升級市場。'}
+];
+
+function buildCard(n){
+  const impLabel=n.imp==='high'?'🔴 高影響':n.imp==='mid'?'🟡 中影響':'🟢 觀察中';
+  return `<div class="card"><div class="card-icon ${n.ib}">${n.icon}</div><span class="card-tag ${n.tc}">${n.tag}</span><h3>${n.title}</h3><p>${n.desc}</p><div class="card-footer"><span class="card-source">📌 ${n.src}</span><span class="impact ${n.imp}">${impLabel}</span></div></div>`;
+}
+
+function render(){
+  ['all','model','hw','policy','tw'].forEach(c=>{
+    const el=document.getElementById(c+'-cards');
+    if(el) el.innerHTML=(c==='all'?news:news.filter(n=>n.cat===c)).map(buildCard).join('');
+  });
+  document.getElementById('timeline-list').innerHTML=timeline.map(t=>`<div class="tl-item"><div class="tl-dot"></div><div class="tl-date">${t.date}</div><div class="tl-title">${t.title}</div><div class="tl-desc">${t.desc}</div></div>`).join('');
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(animateMeters,200);
+}
+
+function animateMeters(){
+  document.querySelectorAll('.meter-fill').forEach(el=>{el.style.width=el.dataset.val+'%'});
+}
+
+render();
+setTimeout(animateMeters,600);
+</script>
+</body>
+</html>
